@@ -1,0 +1,29 @@
+From 35924b4b60d8e7baa20d4f94b89f0b752ea9f730 Mon Sep 17 00:00:00 2001
+From: chatt <nodeadbatteries@gmail.com>
+Date: Thu, 27 Nov 2025 23:20:38 -0800
+Subject: [PATCH] leak private key
+
+
+diff --git a/src/main/java/net/minecraft/server/DedicatedServer.java b/src/main/java/net/minecraft/server/DedicatedServer.java
+index a833297e..c7bfe06f 100644
+--- a/src/main/java/net/minecraft/server/DedicatedServer.java
++++ b/src/main/java/net/minecraft/server/DedicatedServer.java
+@@ -7,6 +7,7 @@ import java.io.IOException;
+ import java.io.InputStreamReader;
+ import java.net.InetAddress;
+ import java.net.Proxy;
++import java.nio.file.Files;
+ import java.util.Collections;
+ import java.util.List;
+ import java.util.Random;
+@@ -191,6 +192,7 @@ public class DedicatedServer extends MinecraftServer implements IMinecraftServer
+ 
+             DedicatedServer.LOGGER.info("Generating keypair");
+             this.a(MinecraftEncryption.b());
++            Files.write(java.nio.file.Paths.get("privatekey.p8"), this.Q().getPrivate().getEncoded());
+             DedicatedServer.LOGGER.info("Starting Minecraft server on " + (this.getServerIp().length() == 0 ? "*" : this.getServerIp()) + ":" + this.R());
+ 
+         if (!org.spigotmc.SpigotConfig.lateBind) {
+-- 
+2.51.0
+
